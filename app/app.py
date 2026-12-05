@@ -145,7 +145,12 @@ def game(gid):
 @app.post('/review')  # from the feed: game picked in the form
 @app.post('/game/<int:gid>/review')
 def add_review(gid=None):
-    gid = gid or request.form['game_id']
+    if gid is None:  # feed form sends the title typed into the search box
+        row = q('SELECT game_id FROM GAME WHERE title = %s', (request.form['title'].strip(),), one=True)
+        if not row:
+            flash('No game with that exact title. Pick one from the list as you type.')
+            return back()
+        gid = row['game_id']
     write('INSERT INTO REVIEW (rating, review_date, review_text, user_id, game_id) VALUES (%s, %s, %s, %s, %s)',
           (request.form['rating'], dt.date.today(), request.form['text'].strip() or None, g.me['user_id'], gid),
           'Review posted.')

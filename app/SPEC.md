@@ -40,7 +40,7 @@ Legend: `[x]` built and tested against MySQL, `[ ]` not done yet.
 ### Feed (`/`)
 - [x] Reviews written by users the current user follows (`FOLLOWS.user_id_1` = me), newest first, from `feed_v`
 - [x] Each item: username (link), game title (link), rating, text, date
-- [x] "Post a review" button at the top (collapsed by default, opens the form; button becomes Cancel): pick a game you haven't reviewed, rating, text → INSERT REVIEW
+- [x] "Post a review" button at the top (collapsed by default, opens the form; button becomes Cancel): type to search games you haven't reviewed (browser datalist), rating, text → INSERT REVIEW
 - [x] Empty state: "Follow someone to see their reviews"; not logged in: "Pick a user"
 
 ### Games (`/games`)

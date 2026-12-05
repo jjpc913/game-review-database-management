@@ -4987,6 +4987,8 @@ SELECT u.user_id, u.username FROM FOLLOWS f JOIN USER u ON u.user_id = f.user_id
 WHERE f.user_id_1 = 1 ORDER BY u.username;
 -- Feed "Post a review" box: games user 1 has not reviewed yet
 SELECT game_id, title FROM GAME WHERE game_id NOT IN (SELECT game_id FROM REVIEW WHERE user_id = 1) ORDER BY title;
+-- ...and the title typed into its search box is turned into a game_id
+SELECT game_id FROM GAME WHERE title = 'Portal 2';
 
 -- Games search: title contains 'the', genre Action (1), platform PC (4)
 SELECT * FROM GENRE ORDER BY name;

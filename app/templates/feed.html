@@ -11,11 +11,9 @@
     {% if unreviewed %}
     <p class="row-wrap">
       <label>Game
-        <select name="game_id" required class="game-pick">
-          <option value="">Choose a game…</option>
-          {% for x in unreviewed %}<option value="{{ x.game_id }}">{{ x.title }}</option>{% endfor %}
-        </select>
+        <input name="title" list="game-list" required class="game-pick" placeholder="Type to search games" autocomplete="off">
       </label>
+      <datalist id="game-list">{% for x in unreviewed %}<option value="{{ x.title }}">{% endfor %}</datalist>
       <label>Rating
         <select name="rating">{% for n in range(5, 0, -1) %}<option value="{{ n }}">{{ n|stars }} {{ n }}</option>{% endfor %}</select>
       </label>
