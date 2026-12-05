@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Stats{% endblock %}
+{% block body %}
+<h1>Stats</h1>
+{% for title, rows in tables %}
+<div class="box">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  <table>
+    <tr>{% for c in rows[0] %}<th>{{ c }}</th>{% endfor %}</tr>
+    {% for r in rows %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% else %}<span class="muted">No rows.</span>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

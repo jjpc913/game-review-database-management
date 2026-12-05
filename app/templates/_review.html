@@ -1,0 +1,10 @@
+{# one review line; expects r with rating, review_text, review_date and either username/user_id or title/game_id #}
+<div class="row">
+  <span>
+    {% if r.username %}<a href="/user/{{ r.user_id }}"><strong>{{ r.username }}</strong></a>{% endif %}
+    {% if r.username and r.title %} reviewed {% endif %}
+    {% if r.title %}<a href="/game/{{ r.game_id }}"><strong>{{ r.title }}</strong></a>{% endif %}
+  </span>
+  <span class="muted">{{ r.rating }}/5 · {{ r.review_date }}</span>
+</div>
+{% if r.review_text %}<div>{{ r.review_text }}</div>{% endif %}

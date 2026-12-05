@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GAME_SERVICE{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <strong>GAME_SERVICE</strong>
+  <div class="links">
+    <a href="/">Feed</a>
+    <a href="/games">Games</a>
+    {% if g.me %}<a href="/user/{{ g.me.user_id }}">My profile</a>{% endif %}
+    <a href="/stats">Stats</a>
+    <a href="/signup">New user</a>
+  </div>
+  <form method="post" action="/login">
+    <label for="who">Logged in as</label>
+    <select id="who" name="user_id" onchange="this.form.submit()">
+      {% if not g.me %}<option value="">— pick a user —</option>{% endif %}
+      {% for u in users %}<option value="{{ u.user_id }}" {% if g.me and g.me.user_id == u.user_id %}selected{% endif %}>{{ u.username }}</option>{% endfor %}
+    </select>
+    <button class="plain">Switch</button>
+  </form>
+</nav>
+<main>
+  {% for m in get_flashed_messages() %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

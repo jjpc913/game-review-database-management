@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Feed</h1>
+<p class="muted">Reviews from people you follow.</p>
+{% if not g.me %}
+  <div class="box">Pick a user in the top bar to see their feed.</div>
+{% else %}
+  {% for r in items %}
+    <div class="box">{% include '_review.html' %}</div>
+  {% else %}
+    <div class="box">Nothing here yet. Follow someone to see their reviews.</div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
