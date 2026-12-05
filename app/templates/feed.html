@@ -5,8 +5,9 @@
 {% if not g.me %}
   <div class="box">Pick a user in the "Logged in as" menu at the top to see their feed.</div>
 {% else %}
-  <form class="box" method="post" action="/review">
-    <h2>Post a review</h2>
+  <details class="box compose">
+  <summary><span class="when-closed">Post a review</span><span class="when-open">Cancel</span></summary>
+  <form method="post" action="/review">
     {% if unreviewed %}
     <p class="row-wrap">
       <label>Game
@@ -24,6 +25,7 @@
     <p class="row-wrap"><button>Post review</button> <span class="muted">It shows on the game's page and your profile.</span></p>
     {% else %}<span class="muted">You have reviewed every game. Edit a review from its game page.</span>{% endif %}
   </form>
+  </details>
   <h2>From people you follow</h2>
   <p class="muted">
     {{ items|length }} review{{ 's' if items|length != 1 }} from the {{ following|length }} {{ 'person' if following|length == 1 else 'people' }} you follow{% if following %}:

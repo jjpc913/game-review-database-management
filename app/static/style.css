@@ -54,3 +54,12 @@ th { border-bottom: 2px solid #000; white-space: nowrap; }
 .row-wrap label { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
 .row-wrap select { min-width: 0; max-width: 100%; }
 .game-pick { width: 22em; }
+details.compose { padding: 0; border: 0; }
+details.compose > summary { display: inline-block; list-style: none; background: #000; color: #fff; border-radius: 4px; padding: 8px 16px; cursor: pointer; font-weight: 600; }
+details.compose > summary::-webkit-details-marker { display: none; }
+details.compose > summary:hover { background: #333; }
+details.compose[open] > summary { background: #fff; color: #000; border: 1px solid #000; }
+details.compose > form { border: 1px solid #ccc; border-radius: 4px; padding: 16px; margin-top: 10px; }
+details.compose .when-open, details.compose[open] .when-closed { display: none; }
+details.compose[open] .when-open { display: inline; }
+details.compose > form > p:first-child { margin-top: 0; }
