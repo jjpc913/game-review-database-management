@@ -79,4 +79,4 @@ Legend: `[x]` built and tested against MySQL, `[ ]` not done yet.
 - [x] `app/README.md`: setup (load SQL, .env, install, run) and the technology description for the project document
 - [x] `app/DEMO.md`: live demo script — GUI action, then the Workbench `SELECT` that shows the change
 - [x] Every page tested against a MySQL server loaded with `create-and-insert.sql` + `extras.sql`
-- [ ] Pushed to `main` of jjpc913/game-review-database-management
+- [x] Pushed to `main` of jjpc913/game-review-database-management
