@@ -33,7 +33,7 @@ Legend: `[x]` built and tested against MySQL, `[ ]` not done yet.
 ## 4. Pages and operations
 
 ### Top bar (every page)
-- [x] "Logged in as" dropdown listing all users (no passwords), switch user
+- [x] "Logged in as" dropdown listing all users (no passwords), switch user; switching while on your own profile opens the new user's profile
 - [x] Links: Feed, Games, My profile, Stats, New user
 - [x] Success/error message box after actions (e.g. duplicate username, bad rating)
 

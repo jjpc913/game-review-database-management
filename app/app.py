@@ -1,6 +1,7 @@
 """GAME_SERVICE web GUI. Run: python3 app/app.py  → http://localhost:8000"""
 import datetime as dt
 import os
+from urllib.parse import urlparse
 import mysql.connector
 from flask import Flask, g, render_template, request, redirect, session, flash, abort
 
@@ -84,7 +85,10 @@ def nicedate(d):
 # ---------- login ----------
 @app.post('/login')
 def login():
-    session['uid'] = int(request.form['user_id'])
+    old, session['uid'] = session.get('uid'), int(request.form['user_id'])
+    # switching while on your own profile takes you to the new user's own profile
+    if old and urlparse(request.referrer or '').path == f'/user/{old}':
+        return redirect(f'/user/{session["uid"]}')
     return back()
 
 
