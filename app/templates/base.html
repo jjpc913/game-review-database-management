@@ -22,7 +22,6 @@
       {% if not g.me %}<option value="">— pick a user —</option>{% endif %}
       {% for u in users %}<option value="{{ u.user_id }}" {% if g.me and g.me.user_id == u.user_id %}selected{% endif %}>{{ u.username }}</option>{% endfor %}
     </select>
-    <button class="plain">Switch</button>
   </form>
 </nav>
 <main>
