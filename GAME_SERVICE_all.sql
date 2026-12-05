@@ -4985,6 +4985,8 @@ SELECT user_id, username FROM USER ORDER BY username;
 SELECT * FROM feed_v WHERE follower_id = 1 ORDER BY review_date DESC, review_id DESC;
 SELECT u.user_id, u.username FROM FOLLOWS f JOIN USER u ON u.user_id = f.user_id_2
 WHERE f.user_id_1 = 1 ORDER BY u.username;
+-- Feed "Post a review" box: games user 1 has not reviewed yet
+SELECT game_id, title FROM GAME WHERE game_id NOT IN (SELECT game_id FROM REVIEW WHERE user_id = 1) ORDER BY title;
 
 -- Games search: title contains 'the', genre Action (1), platform PC (4)
 SELECT * FROM GENRE ORDER BY name;

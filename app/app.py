@@ -95,7 +95,9 @@ def feed():
               (g.me['user_id'],)) if g.me else []
     following = q('SELECT u.user_id, u.username FROM FOLLOWS f JOIN USER u ON u.user_id = f.user_id_2 '
                   'WHERE f.user_id_1 = %s ORDER BY u.username', (g.me['user_id'],)) if g.me else []
-    return render_template('feed.html', items=items, following=following)
+    unreviewed = q('SELECT game_id, title FROM GAME WHERE game_id NOT IN '
+                   '(SELECT game_id FROM REVIEW WHERE user_id = %s) ORDER BY title', (g.me['user_id'],)) if g.me else []
+    return render_template('feed.html', items=items, following=following, unreviewed=unreviewed)
 
 
 # ---------- games ----------
@@ -136,8 +138,10 @@ def game(gid):
 
 
 # ---------- reviews ----------
+@app.post('/review')  # from the feed: game picked in the form
 @app.post('/game/<int:gid>/review')
-def add_review(gid):
+def add_review(gid=None):
+    gid = gid or request.form['game_id']
     write('INSERT INTO REVIEW (rating, review_date, review_text, user_id, game_id) VALUES (%s, %s, %s, %s, %s)',
           (request.form['rating'], dt.date.today(), request.form['text'].strip() or None, g.me['user_id'], gid),
           'Review posted.')

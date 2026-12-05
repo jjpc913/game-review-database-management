@@ -5,6 +5,26 @@
 {% if not g.me %}
   <div class="box">Pick a user in the "Logged in as" menu at the top to see their feed.</div>
 {% else %}
+  <form class="box" method="post" action="/review">
+    <h2>Post a review</h2>
+    {% if unreviewed %}
+    <p class="row-wrap">
+      <label>Game
+        <select name="game_id" required class="game-pick">
+          <option value="">Choose a game…</option>
+          {% for x in unreviewed %}<option value="{{ x.game_id }}">{{ x.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Rating
+        <select name="rating">{% for n in range(5, 0, -1) %}<option value="{{ n }}">{{ n|stars }} {{ n }}</option>{% endfor %}</select>
+      </label>
+    </p>
+    <label for="text" class="muted">Review (optional, up to 1000 characters)</label>
+    <textarea id="text" name="text" rows="3" maxlength="1000" placeholder="What did you think?"></textarea>
+    <p class="row-wrap"><button>Post review</button> <span class="muted">It shows on the game's page and your profile.</span></p>
+    {% else %}<span class="muted">You have reviewed every game. Edit a review from its game page.</span>{% endif %}
+  </form>
+  <h2>From people you follow</h2>
   <p class="muted">
     {{ items|length }} review{{ 's' if items|length != 1 }} from the {{ following|length }} {{ 'person' if following|length == 1 else 'people' }} you follow{% if following %}:
     {% for x in following %}<a href="/user/{{ x.user_id }}">{{ x.username }}</a>{{ ', ' if not loop.last }}{% endfor %}{% endif %}. Newest first.

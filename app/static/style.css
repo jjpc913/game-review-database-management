@@ -50,3 +50,7 @@ th { border-bottom: 2px solid #000; white-space: nowrap; }
   h1 { font-size: 22px; }
 }
 @media (max-width: 600px) { th, td { padding: 6px 5px; } }
+.row-wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.row-wrap label { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.row-wrap select { min-width: 0; max-width: 100%; }
+.game-pick { width: 22em; }
