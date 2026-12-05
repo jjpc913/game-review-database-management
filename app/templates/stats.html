@@ -2,14 +2,18 @@
 {% block title %}Stats{% endblock %}
 {% block body %}
 <h1>Stats</h1>
-{% for title, rows in tables %}
+<p class="muted">Live results of the project's views and analysis queries. They update as you use the site.</p>
+{% for title, desc, rows in tables %}
 <div class="box">
   <h2>{{ title }}</h2>
+  <p class="muted">{{ desc }}</p>
   {% if rows %}
+  <div class="scroll">
   <table>
-    <tr>{% for c in rows[0] %}<th>{{ c }}</th>{% endfor %}</tr>
-    {% for r in rows %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    <thead><tr>{% for c in rows[0] %}<th scope="col" {% if rows[0][c] is number %}class="num"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in rows %}<tr>{% for v in r.values() %}<td {% if v is number %}class="num"{% endif %}>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table>
+  </div>
   {% else %}<span class="muted">No rows.</span>{% endif %}
 </div>
 {% endfor %}

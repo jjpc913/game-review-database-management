@@ -3,50 +3,59 @@
 {% block body %}
 <h1>{{ game.title }}</h1>
 <div class="box">
-  <div>{{ game.developer or 'Unknown developer' }} · released {{ game.release_date or 'unknown' }}</div>
-  <div>{% if game.num_reviews %}{{ game.avg_rating }}/5 from {{ game.num_reviews }} review{{ 's' if game.num_reviews != 1 }}{% else %}No reviews yet{% endif %}</div>
-  <div class="muted">Genres: {{ genres|map(attribute='name')|join(', ') or 'none' }}</div>
-  <div class="muted">Platforms: {{ platforms|map(attribute='name')|join(', ') or 'none' }}</div>
+  {% if game.num_reviews %}
+    <div><span class="stars big">{{ game.avg_rating|stars }}</span> <strong>{{ game.avg_rating }}</strong> <span class="muted">average from {{ game.num_reviews }} review{{ 's' if game.num_reviews != 1 }}</span></div>
+  {% else %}<div class="muted">No reviews yet. Be the first.</div>{% endif %}
+  <dl>
+    <dt>Developer</dt><dd>{{ game.developer or 'Unknown' }}</dd>
+    <dt>Released</dt><dd>{{ game.release_date|nicedate }}</dd>
+    <dt>Genres</dt><dd>{{ genres|map(attribute='name')|join(', ') or 'None listed' }}</dd>
+    <dt>Platforms</dt><dd>{{ platforms|map(attribute='name')|join(', ') or 'None listed' }}</dd>
+  </dl>
 </div>
 
 <div class="box">
   <h2>{{ 'Your review' if mine else 'Write a review' }}</h2>
   {% if not g.me %}
-    Pick a user in the top bar to write a review.
+    <span class="muted">Pick a user in the "Logged in as" menu to write a review.</span>
   {% else %}
+    {% if mine %}<p class="muted">You reviewed this on {{ mine.review_date|nicedate }}. Saving changes updates the date to today.</p>{% endif %}
     <form method="post" action="{{ '/review/%d/edit' % mine.review_id if mine else '/game/%d/review' % game.game_id }}">
       <label>Rating
-        <select name="rating">{% for n in range(5, 0, -1) %}<option {% if mine and mine.rating == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+        <select name="rating">{% for n in range(5, 0, -1) %}<option value="{{ n }}" {% if mine and mine.rating == n %}selected{% endif %}>{{ n|stars }} {{ n }}</option>{% endfor %}</select>
       </label>
-      <p><textarea name="text" rows="3" maxlength="1000" aria-label="Review text" placeholder="What did you think? (optional)">{{ mine.review_text or '' if mine }}</textarea></p>
+      <p><label for="text">Review <span class="muted">(optional, up to 1000 characters)</span></label>
+      <textarea id="text" name="text" rows="4" maxlength="1000" placeholder="What did you think?">{{ mine.review_text or '' if mine }}</textarea></p>
       <button>{{ 'Save changes' if mine else 'Post review' }}</button>
     </form>
     {% if mine %}
-      <form method="post" action="/review/{{ mine.review_id }}/delete" style="margin-top:8px"><button class="plain">Delete review</button></form>
+      <form method="post" action="/review/{{ mine.review_id }}/delete" class="spaced" data-msg="Delete your review of {{ game.title }}?" onsubmit="return confirm(this.dataset.msg)"><button class="plain">Delete review</button></form>
     {% endif %}
   {% endif %}
 </div>
 
 <div class="box">
-  <h2>Reviews</h2>
+  <h2>Reviews ({{ reviews|length }})</h2>
   <ul class="plain">
   {% for r in reviews %}<li>{% include '_review.html' %}</li>{% else %}<li class="muted">No reviews yet.</li>{% endfor %}
   </ul>
 </div>
 
 <div class="box">
-  <h2>Achievements</h2>
+  {% set done = achievements|selectattr('unlocked')|list|length %}
+  <h2>Achievements ({{ achievements|length }})</h2>
+  {% if g.me and achievements %}<p class="muted">{{ g.me.username }} has unlocked {{ done }} of {{ achievements|length }}.</p>{% endif %}
   <ul class="plain">
   {% for a in achievements %}
     <li class="row">
-      <span><strong>{{ a.name }}</strong>{% if a.description %}<br><span class="muted">{{ a.description }}</span>{% endif %}</span>
+      <span>{% if a.unlocked %}<span aria-label="unlocked">✓</span> {% endif %}<strong>{{ a.name }}</strong>{% if a.description %}<br><span class="muted">{{ a.description }}</span>{% endif %}</span>
       {% if g.me %}
         <form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/{{ 'relock' if a.unlocked else 'unlock' }}">
           <button {% if a.unlocked %}class="plain"{% endif %}>{{ 'Re-lock' if a.unlocked else 'Unlock' }}</button>
         </form>
       {% endif %}
     </li>
-  {% else %}<li class="muted">No achievements.</li>{% endfor %}
+  {% else %}<li class="muted">This game has no achievements.</li>{% endfor %}
   </ul>
 </div>
 {% endblock %}

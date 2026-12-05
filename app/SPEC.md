@@ -80,3 +80,15 @@ Legend: `[x]` built and tested against MySQL, `[ ]` not done yet.
 - [x] `app/DEMO.md`: live demo script — GUI action, then the Workbench `SELECT` that shows the change
 - [x] Every page tested against a MySQL server loaded with `create-and-insert.sql` + `extras.sql`
 - [x] Pushed to `main` of jjpc913/game-review-database-management
+
+## 7. Refinement pass (Playwright check of every page at 1280px desktop and 390px phone)
+- [x] No page scrolls sideways on a phone; wide Stats tables scroll inside their own box
+- [x] Phone nav: "Logged in as" menu gets its own full-width row
+- [x] Ratings shown as stars (★★★★☆ 4/5), dates shown as "Jul 17, 2025"
+- [x] Feed header names who you follow and how many reviews are shown
+- [x] Games list shows each game's genres, year and star rating; "Clear" link resets filters
+- [x] Game page: labeled detail list (developer, released, genres, platforms); "unlocked N of M" achievements with ✓ marks; review form explains it's optional and that edits re-date the review
+- [x] Profile: "(you)" marker, "Member since", counts row, ✓ achievements, labeled email field
+- [x] Stats: readable column headers, one-line description of each query, numbers right-aligned
+- [x] Delete review / delete account ask for confirmation (works with titles containing apostrophes)
+- [x] Clear empty-state messages on every list

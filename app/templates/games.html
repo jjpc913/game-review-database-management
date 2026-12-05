@@ -2,27 +2,34 @@
 {% block title %}Games{% endblock %}
 {% block body %}
 <h1>Games</h1>
-<form class="box" method="get">
-  <input name="q" value="{{ request.args.q }}" placeholder="Search title" aria-label="Search title">
+<form class="box search" method="get">
+  <input name="q" value="{{ request.args.q }}" placeholder="Search by title" aria-label="Search by title">
   <select name="genre" aria-label="Genre">
-    <option value="">Any genre</option>
+    <option value="">All genres</option>
     {% for x in genres %}<option value="{{ x.genre_id }}" {% if request.args.genre == x.genre_id|string %}selected{% endif %}>{{ x.name }}</option>{% endfor %}
   </select>
   <select name="platform" aria-label="Platform">
-    <option value="">Any platform</option>
+    <option value="">All platforms</option>
     {% for x in platforms %}<option value="{{ x.platform_id }}" {% if request.args.platform == x.platform_id|string %}selected{% endif %}>{{ x.name }}</option>{% endfor %}
   </select>
   <button>Search</button>
+  {% if request.args %}<a href="/games">Clear</a>{% endif %}
 </form>
 <div class="box">
-  <p class="muted">{{ games|length }} games</p>
+  <p class="muted">{{ games|length }} game{{ 's' if games|length != 1 }} found</p>
   <ul class="plain">
   {% for x in games %}
     <li class="row">
-      <span><a href="/game/{{ x.game_id }}"><strong>{{ x.title }}</strong></a><br><span class="muted">{{ x.developer or 'Unknown developer' }} · {{ x.release_date or 'no date' }}</span></span>
-      <span class="muted">{% if x.num_reviews %}{{ x.avg_rating }}/5 ({{ x.num_reviews }}){% else %}no reviews{% endif %}</span>
+      <span>
+        <a href="/game/{{ x.game_id }}"><strong>{{ x.title }}</strong></a><br>
+        <span class="muted">{{ x.developer or 'Unknown developer' }} · {{ x.release_date.year if x.release_date else 'no date' }}{% if x.genres %} · {{ x.genres }}{% endif %}</span>
+      </span>
+      <span class="nowrap right">
+        {% if x.num_reviews %}<span class="stars">{{ x.avg_rating|stars }}</span><br><span class="muted">{{ x.num_reviews }} review{{ 's' if x.num_reviews != 1 }}</span>
+        {% else %}<span class="muted">No reviews</span>{% endif %}
+      </span>
     </li>
-  {% endfor %}
+  {% else %}<li class="muted">No games match. Try a shorter title or fewer filters.</li>{% endfor %}
   </ul>
 </div>
 {% endblock %}

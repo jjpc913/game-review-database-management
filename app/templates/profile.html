@@ -1,40 +1,48 @@
 {% extends 'base.html' %}
 {% block title %}{{ u.username }}{% endblock %}
 {% block body %}
-<h1>{{ u.username }}</h1>
+<h1>{{ u.username }}{% if is_me %} <span class="muted">(you)</span>{% endif %}</h1>
 <div class="box">
   <div class="row">
-    <span>{{ u.email }} · joined {{ u.join_date }}</span>
+    <span>{{ u.email }}<br><span class="muted">Member since {{ u.join_date|nicedate }}</span></span>
     {% if g.me and not is_me %}
       <form class="inline" method="post" action="/user/{{ u.user_id }}/{{ 'unfollow' if following_them else 'follow' }}">
         <button {% if following_them %}class="plain"{% endif %}>{{ 'Unfollow' if following_them else 'Follow' }}</button>
       </form>
     {% endif %}
   </div>
-  <div class="muted">{{ u.num_reviews }} reviews · {{ u.num_followers }} followers · {{ u.num_following }} following · {{ u.num_unlocks }} achievements</div>
+  <div class="counts">
+    <span><strong>{{ u.num_reviews }}</strong> reviews</span>
+    <span><strong>{{ u.num_followers }}</strong> followers</span>
+    <span><strong>{{ u.num_following }}</strong> following</span>
+    <span><strong>{{ u.num_unlocks }}</strong> achievements</span>
+  </div>
 </div>
 
 {% if is_me %}
 <div class="box">
   <h2>Account</h2>
-  <form method="post" action="/me/email">
-    <input name="email" type="email" value="{{ u.email }}" required aria-label="Email">
-    <button>Change email</button>
+  <form method="post" action="/me/email" class="search">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ u.email }}" required maxlength="100">
+    <button>Save email</button>
   </form>
-  <form method="post" action="/me/delete" style="margin-top:8px" onsubmit="return confirm('Delete this user and all their reviews, follows and achievements?')">
-    <button class="plain">Delete account</button>
+  <form method="post" action="/me/delete" class="spaced" data-msg="Delete {{ u.username }} and all their reviews, follows and achievements?" onsubmit="return confirm(this.dataset.msg)">
+    <button class="plain">Delete account</button> <span class="muted">Also removes your reviews, follows and achievements.</span>
   </form>
 </div>
 {% endif %}
 
 <div class="box">
-  <h2>Reviews</h2>
+  <h2>Reviews ({{ reviews|length }})</h2>
   <ul class="plain">
   {% for r in reviews %}
     <li>{% include '_review.html' %}
       {% if is_me %}
-        <a href="/game/{{ r.game_id }}">Edit</a>
-        <form class="inline" method="post" action="/review/{{ r.review_id }}/delete"><button class="plain">Delete</button></form>
+        <div class="actions">
+          <a href="/game/{{ r.game_id }}">Edit</a>
+          <form class="inline" method="post" action="/review/{{ r.review_id }}/delete" data-msg="Delete your review of {{ r.title }}?" onsubmit="return confirm(this.dataset.msg)"><button class="plain small">Delete</button></form>
+        </div>
       {% endif %}
     </li>
   {% else %}<li class="muted">No reviews yet.</li>{% endfor %}
@@ -43,20 +51,20 @@
 
 <div class="box">
   <h2>Followers ({{ followers|length }})</h2>
-  {% for x in followers %}<a href="/user/{{ x.user_id }}">{{ x.username }}</a>{{ ', ' if not loop.last }}{% else %}<span class="muted">None</span>{% endfor %}
-  <h2 style="margin-top:12px">Following ({{ following|length }})</h2>
-  {% for x in following %}<a href="/user/{{ x.user_id }}">{{ x.username }}</a>{{ ', ' if not loop.last }}{% else %}<span class="muted">None</span>{% endfor %}
+  <p>{% for x in followers %}<a href="/user/{{ x.user_id }}">{{ x.username }}</a>{{ ', ' if not loop.last }}{% else %}<span class="muted">No followers yet.</span>{% endfor %}</p>
+  <h2>Following ({{ following|length }})</h2>
+  <p>{% for x in following %}<a href="/user/{{ x.user_id }}">{{ x.username }}</a>{{ ', ' if not loop.last }}{% else %}<span class="muted">Not following anyone.</span>{% endfor %}</p>
 </div>
 
 <div class="box">
-  <h2>Achievements</h2>
+  <h2>Achievements ({{ unlocks|length }})</h2>
   <ul class="plain">
   {% for a in unlocks %}
     <li class="row">
-      <span><strong>{{ a.name }}</strong> <span class="muted">in</span> <a href="/game/{{ a.game_id }}">{{ a.title }}</a></span>
-      {% if is_me %}<form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/relock"><button class="plain">Re-lock</button></form>{% endif %}
+      <span>✓ <strong>{{ a.name }}</strong><br><span class="muted">in</span> <a href="/game/{{ a.game_id }}">{{ a.title }}</a></span>
+      {% if is_me %}<form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/relock"><button class="plain small">Re-lock</button></form>{% endif %}
     </li>
-  {% else %}<li class="muted">None unlocked.</li>{% endfor %}
+  {% else %}<li class="muted">No achievements unlocked yet. Unlock them from a game's page.</li>{% endfor %}
   </ul>
 </div>
 {% endblock %}
