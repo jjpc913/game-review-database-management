@@ -44,7 +44,7 @@ Legend: `[x]` built and tested against MySQL, `[ ]` not done yet.
 - [x] Empty state: "Follow someone to see their reviews"; not logged in: "Pick a user"
 
 ### Games (`/games`)
-- [x] Search by title (LIKE)
+- [x] Search by title (LIKE), with type-ahead title suggestions
 - [x] Filter by genre and by platform (dropdowns)
 - [x] Results list: title (link), developer, release date, avg rating, review count (from `game_rating_v`)
 

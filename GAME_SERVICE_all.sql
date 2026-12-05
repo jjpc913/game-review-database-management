@@ -4991,6 +4991,7 @@ SELECT game_id, title FROM GAME WHERE game_id NOT IN (SELECT game_id FROM REVIEW
 SELECT game_id FROM GAME WHERE title = 'Portal 2';
 
 -- Games search: title contains 'the', genre Action (1), platform PC (4)
+SELECT title FROM GAME ORDER BY title;   -- type-ahead suggestions for the search box
 SELECT * FROM GENRE ORDER BY name;
 SELECT * FROM PLATFORM ORDER BY name;
 SELECT v.*, (SELECT GROUP_CONCAT(ge.name ORDER BY ge.name SEPARATOR ', ')

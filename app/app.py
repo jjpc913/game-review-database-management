@@ -120,7 +120,8 @@ def games():
              f'FROM game_rating_v v WHERE {" AND ".join(where)} ORDER BY v.title', args)
     return render_template('games.html', games=rows,
                            genres=q('SELECT * FROM GENRE ORDER BY name'),
-                           platforms=q('SELECT * FROM PLATFORM ORDER BY name'))
+                           platforms=q('SELECT * FROM PLATFORM ORDER BY name'),
+                           titles=q('SELECT title FROM GAME ORDER BY title'))
 
 
 @app.get('/game/<int:gid>')

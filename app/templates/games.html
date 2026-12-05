@@ -3,7 +3,8 @@
 {% block body %}
 <h1>Games</h1>
 <form class="box search" method="get">
-  <input name="q" value="{{ request.args.q }}" placeholder="Search by title" aria-label="Search by title">
+  <input name="q" value="{{ request.args.q }}" placeholder="Search by title" aria-label="Search by title" list="title-list" autocomplete="off">
+  <datalist id="title-list">{% for t in titles %}<option value="{{ t.title }}">{% endfor %}</datalist>
   <select name="genre" aria-label="Genre">
     <option value="">All genres</option>
     {% for x in genres %}<option value="{{ x.genre_id }}" {% if request.args.genre == x.genre_id|string %}selected{% endif %}>{{ x.name }}</option>{% endfor %}
